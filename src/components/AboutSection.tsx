@@ -2,12 +2,13 @@
 
 import { motion } from 'framer-motion';
 import { portfolioData } from '@/data/portfolio';
+import MaskText from './MaskText';
 
 export default function AboutSection() {
   const { about } = portfolioData;
 
   return (
-    <section id="tentang" className="relative z-10 scroll-mt-16 border-t border-signal/15 py-16 sm:py-24">
+    <section id="tentang" className="relative z-10 scroll-mt-16 border-t border-bone/10 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <motion.div
@@ -17,9 +18,10 @@ export default function AboutSection() {
             transition={{ duration: 0.45 }}
             className="lg:col-span-7"
           >
-            <h2 className="font-display text-2xl font-semibold leading-snug text-bone sm:text-4xl">
-              {about.heading}
-            </h2>
+            <MaskText
+              text={about.heading}
+              className="font-display text-2xl font-semibold leading-snug text-bone sm:text-4xl"
+            />
             <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-sage">
               {about.paragraphs.map((text, idx) => (
                 <p key={idx}>{text}</p>

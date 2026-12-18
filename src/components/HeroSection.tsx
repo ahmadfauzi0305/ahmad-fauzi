@@ -9,6 +9,8 @@ import {
   RotateCw,
 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
+import { useIntroDone } from '@/lib/intro';
+import MaskText from './MaskText';
 
 const HeroCard3D = dynamic(() => import('./HeroCard3D'), {
   ssr: false,
@@ -26,6 +28,7 @@ export default function HeroSection() {
   const [isFlipped, setIsFlipped] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const introDone = useIntroDone();
   const { profile } = portfolioData;
 
   const { scrollYProgress } = useScroll({
@@ -54,25 +57,28 @@ export default function HeroSection() {
         }
         className="pointer-events-none absolute inset-0 -z-10 will-change-transform"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_25%,#121C18_0%,#080A09_70%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080A09] to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_70%_25%,rgba(16,185,129,0.09)_0%,transparent_70%)]" />
         <div className="mx-auto h-full max-w-6xl border-x border-bone/[0.04]" />
       </motion.div>
 
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.45, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-7"
         >
           <p className="mb-3 text-sm font-medium text-sage">
             {profile.department}, {profile.institution}
           </p>
 
-          <h1 className="font-display text-4xl font-semibold tracking-tight text-bone sm:text-6xl lg:text-[68px] lg:leading-[1.04]">
-            {profile.name}
-          </h1>
+          <MaskText
+            as="h1"
+            text={profile.name}
+            play={introDone}
+            delay={0.35}
+            className="font-display text-4xl font-semibold tracking-tight text-bone sm:text-6xl lg:text-[68px] lg:leading-[1.04]"
+          />
 
           <p className="mt-4 font-display text-lg font-medium text-signal-bright sm:text-xl">
             {profile.role}

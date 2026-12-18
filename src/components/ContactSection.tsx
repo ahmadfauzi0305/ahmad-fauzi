@@ -13,6 +13,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { portfolioData, SocialLink } from '@/data/portfolio';
+import MaskText from './MaskText';
 
 function renderSocialIcon(type: SocialLink['type']) {
   switch (type) {
@@ -46,7 +47,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="kontak" className="relative z-10 scroll-mt-16 border-t border-signal/20 py-16 sm:py-24">
+    <section id="kontak" className="relative z-10 scroll-mt-16 border-t border-bone/10 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -56,9 +57,10 @@ export default function ContactSection() {
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <h2 className="font-display text-2xl font-semibold leading-snug text-bone sm:text-4xl">
-                {contact.heading}
-              </h2>
+              <MaskText
+                text={contact.heading}
+                className="font-display text-2xl font-semibold leading-snug text-bone sm:text-4xl"
+              />
               <p className="mt-4 text-base leading-relaxed text-sage">
                 {contact.subtext}
               </p>

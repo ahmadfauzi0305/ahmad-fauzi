@@ -2,15 +2,17 @@
 
 import { motion } from 'framer-motion';
 import { portfolioData } from '@/data/portfolio';
+import MaskText from './MaskText';
 
 export default function SkillsSection() {
   return (
-    <section id="keahlian" className="relative z-10 scroll-mt-16 border-t border-signal/15 bg-obsidian-900/50 py-16 sm:py-20">
+    <section id="keahlian" className="relative z-10 scroll-mt-16 border-t border-bone/10 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-12 max-w-xl">
-          <h2 className="font-display text-2xl font-semibold text-bone sm:text-3xl">
-            Tools dan Perangkat yang saya gunakan sehari-hari
-          </h2>
+          <MaskText
+            text="Tools dan Perangkat yang saya gunakan sehari-hari"
+            className="font-display text-2xl font-semibold text-bone sm:text-3xl"
+          />
         </div>
 
         {/* Open typographic matrix: no nested boxes */}

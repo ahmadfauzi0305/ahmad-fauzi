@@ -9,6 +9,7 @@ import {
   useSpring,
 } from 'framer-motion';
 import { portfolioData } from '@/data/portfolio';
+import { markIntroDone } from '@/lib/intro';
 
 const DURATION_MS = 1450;
 
@@ -29,6 +30,7 @@ export default function IntroLoader() {
     setProgress(100);
     window.setTimeout(() => {
       setVisible(false);
+      markIntroDone();
     }, 180);
   }, []);
 

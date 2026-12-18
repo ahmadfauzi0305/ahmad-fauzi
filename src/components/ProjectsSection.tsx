@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Code2, X } from 'lucide-react';
 import { portfolioData, ProjectItem } from '@/data/portfolio';
+import MaskText from './MaskText';
 
 const categories = ['Semua', 'Web App', 'Akademik'] as const;
 
@@ -47,13 +48,14 @@ export default function ProjectsSection() {
   };
 
   return (
-    <section id="projek" className="relative z-10 scroll-mt-16 border-t border-signal/15 py-16 sm:py-28">
+    <section id="projek" className="relative z-10 scroll-mt-16 border-t border-bone/10 py-16 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-xl">
-            <h2 className="font-display text-2xl font-semibold text-bone sm:text-3xl">
-              Projek yang sudah kerjakan
-            </h2>
+            <MaskText
+              text="Projek yang sudah kerjakan"
+              className="font-display text-2xl font-semibold text-bone sm:text-3xl"
+            />
             <p className="mt-2 text-sm leading-relaxed text-sage">
               Filter berdasarkan kategori untuk melihat ringkasan teknis, tujuan, dan tautan repositori tiap proyek.
             </p>
