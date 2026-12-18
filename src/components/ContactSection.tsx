@@ -46,7 +46,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="kontak" className="relative z-10 border-t border-signal/20 py-16 sm:py-24">
+    <section id="kontak" className="relative z-10 scroll-mt-16 border-t border-signal/20 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}

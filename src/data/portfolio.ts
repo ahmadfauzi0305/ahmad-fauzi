@@ -165,8 +165,8 @@ export const portfolioData = {
         'Informasi singkat dari profil saya sendiri',
       ],
       stack: ['Next.js', 'Three.js', 'React', 'Framer Motion'],
-      demoUrl: 'https://example.com',
-      repoUrl: 'https://github.com/username/portfolio-3d',
+      demoUrl: 'https://ahmad-fauzi-silk.vercel.app/',
+      repoUrl: 'https://github.com/ahmadfauzi0305/Portofolio',
     },
     {
       id: 'proj-manajemen-ayamGeprek',

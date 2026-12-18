@@ -7,7 +7,7 @@ export default function AboutSection() {
   const { about } = portfolioData;
 
   return (
-    <section id="tentang" className="relative z-10 border-t border-signal/15 py-16 sm:py-24">
+    <section id="tentang" className="relative z-10 scroll-mt-16 border-t border-signal/15 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <motion.div

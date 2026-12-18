@@ -43,7 +43,7 @@ function InstitutionAvatar({ item }: { item: TimelineItem }) {
 
 export default function EducationSection() {
   return (
-    <section id="pendidikan" className="relative z-10 border-t border-signal/15 bg-obsidian-900/40 py-16 sm:py-20">
+    <section id="pendidikan" className="relative z-10 scroll-mt-16 border-t border-signal/15 bg-obsidian-900/40 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">

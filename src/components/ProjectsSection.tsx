@@ -47,15 +47,15 @@ export default function ProjectsSection() {
   };
 
   return (
-    <section id="proyek" className="relative z-10 border-t border-signal/15 py-16 sm:py-28">
+    <section id="projek" className="relative z-10 scroll-mt-16 border-t border-signal/15 py-16 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <h2 className="font-display text-2xl font-semibold text-bone sm:text-3xl">
-              Proyek pilihan dan eksplorasi akademik
+              Projek yang sudah kerjakan
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-sage">
-              Saring berdasarkan kategori untuk melihat ringkasan teknis, tujuan, dan tautan repositori tiap proyek.
+              Filter berdasarkan kategori untuk melihat ringkasan teknis, tujuan, dan tautan repositori tiap proyek.
             </p>
           </div>
 

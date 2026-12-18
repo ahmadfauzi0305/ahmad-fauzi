@@ -5,17 +5,18 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
+  useReducedMotion,
   useSpring,
 } from 'framer-motion';
 import { portfolioData } from '@/data/portfolio';
 
-const STORAGE_KEY = 'af_portfolio_intro_seen';
-const DURATION_MS = 1400;
+const DURATION_MS = 1450;
 
 export default function IntroLoader() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
   const finishedRef = useRef(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
@@ -26,31 +27,12 @@ export default function IntroLoader() {
     if (finishedRef.current) return;
     finishedRef.current = true;
     setProgress(100);
-    try {
-      sessionStorage.setItem(STORAGE_KEY, '1');
-    } catch {
-      // Abaikan jika mode privat memblokir sessionStorage
-    }
     window.setTimeout(() => {
       setVisible(false);
     }, 180);
   }, []);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (prefersReduced) return;
-
-    let alreadySeen = false;
-    try {
-      alreadySeen = sessionStorage.getItem(STORAGE_KEY) === '1';
-    } catch {
-      alreadySeen = false;
-    }
-    if (alreadySeen) return;
-
-    setVisible(true);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -95,6 +77,7 @@ export default function IntroLoader() {
   }, [visible]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
     const normX = (e.clientX / window.innerWidth - 0.5) * 2;
     const normY = (e.clientY / window.innerHeight - 0.5) * 2;
     tiltX.set(normX * 14);
@@ -117,11 +100,15 @@ export default function IntroLoader() {
           role="dialog"
           aria-modal="true"
           aria-label="Memuat portofolio Ahmad Fauzi"
-          initial={{ y: '0%' }}
-          exit={{
-            y: '-100%',
-            transition: { duration: 0.68, ease: [0.76, 0, 0.24, 1] },
-          }}
+          initial={{ y: '0%', opacity: 1 }}
+          exit={
+            prefersReducedMotion
+              ? { opacity: 0, transition: { duration: 0.2 } }
+              : {
+                  y: '-100%',
+                  transition: { duration: 0.68, ease: [0.76, 0, 0.24, 1] },
+                }
+          }
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           onClick={finishIntro}
@@ -146,7 +133,9 @@ export default function IntroLoader() {
 
           <div className="mx-auto w-full max-w-6xl">
             <motion.div
-              style={{ x: smoothX, y: smoothY }}
+              style={
+                prefersReducedMotion ? undefined : { x: smoothX, y: smoothY }
+              }
               className="max-w-lg will-change-transform"
             >
               <p className="text-xs font-medium text-sage sm:text-sm">
