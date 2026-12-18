@@ -166,7 +166,7 @@ export const portfolioData = {
       ],
       stack: ['Next.js', 'Three.js', 'React', 'Framer Motion'],
       demoUrl: 'https://ahmad-fauzi-silk.vercel.app/',
-      repoUrl: 'https://github.com/ahmadfauzi0305/Portofolio',
+      repoUrl: 'https://github.com/ahmadfauzi0305/ahmad-fauzi',
     },
     {
       id: 'proj-manajemen-ayamGeprek',
