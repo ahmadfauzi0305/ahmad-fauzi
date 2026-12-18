@@ -4,16 +4,16 @@
 
 :root,
 [data-section-theme='beranda'] {
-  --c-bg: 8 10 9;
-  --c-surface: 15 21 18;
-  --c-surface-alt: 21 30 26;
-  --c-border-subtle: 30 43 37;
-  --c-control-border: 85 112 101;
-  --c-text: 241 245 243;
-  --c-muted: 143 163 154;
+  --c-bg: 27 27 29;
+  --c-surface: 35 35 38;
+  --c-surface-alt: 43 43 48;
+  --c-border-subtle: 53 53 59;
+  --c-control-border: 110 110 120;
+  --c-text: 245 245 247;
+  --c-muted: 168 168 176;
   --c-accent: 16 185 129;
   --c-accent-bright: 52 211 153;
-  --c-accent-fg: 5 7 6;
+  --c-accent-fg: 12 12 14;
 }
 
 /* Crisp Editorial Paper White */
@@ -58,18 +58,18 @@
   --c-accent-fg: 255 255 255;
 }
 
-/* Warm Limestone Sand + Terracotta */
+/* Deep Crimson Editorial (#98111E) */
 [data-section-theme='pendidikan'] {
-  --c-bg: 237 232 223;
-  --c-surface: 247 244 238;
-  --c-surface-alt: 226 220 208;
-  --c-border-subtle: 207 199 184;
-  --c-control-border: 107 99 86;
-  --c-text: 28 25 21;
-  --c-muted: 82 75 65;
-  --c-accent: 154 52 18;
-  --c-accent-bright: 154 52 18;
-  --c-accent-fg: 255 255 255;
+  --c-bg: 152 17 30;
+  --c-surface: 125 13 24;
+  --c-surface-alt: 104 10 19;
+  --c-border-subtle: 181 56 68;
+  --c-control-border: 242 184 189;
+  --c-text: 255 248 248;
+  --c-muted: 247 212 215;
+  --c-accent: 253 230 138;
+  --c-accent-bright: 253 230 138;
+  --c-accent-fg: 59 6 11;
 }
 
 /* Deep Forest Pine Finale */

@@ -114,7 +114,7 @@ export default function IntroLoader() {
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           onClick={finishIntro}
-          className="fixed inset-0 z-[70] flex flex-col justify-between border-b border-white/10 bg-[#080A09] px-5 py-6 text-[#F1F5F3] select-none sm:px-8 sm:py-8"
+          className="fixed inset-0 z-[70] flex flex-col justify-between border-b border-white/10 bg-[#1B1B1D] px-5 py-6 text-[#F5F5F7] select-none sm:px-8 sm:py-8"
         >
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
             <span className="font-display text-sm font-semibold tracking-wide text-[#F1F5F3]">

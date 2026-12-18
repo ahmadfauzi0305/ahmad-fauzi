@@ -6,11 +6,11 @@ export interface SectionMeta {
 }
 
 export const SECTIONS: SectionMeta[] = [
-  { id: 'beranda', label: 'Beranda', themeLabel: 'Obsidian', swatch: '#10B981' },
+  { id: 'beranda', label: 'Beranda', themeLabel: 'Charcoal', swatch: '#1B1B1D' },
   { id: 'tentang', label: 'Tentang', themeLabel: 'Paper Light', swatch: '#065F46' },
   { id: 'keahlian', label: 'Keahlian', themeLabel: 'Midnight', swatch: '#38BDF8' },
   { id: 'projek', label: 'Projek', themeLabel: 'Pure White', swatch: '#0F766E' },
-  { id: 'pendidikan', label: 'Pendidikan', themeLabel: 'Warm Sand', swatch: '#9A3412' },
+  { id: 'pendidikan', label: 'Pendidikan', themeLabel: 'Crimson', swatch: '#98111E' },
   { id: 'kontak', label: 'Kontak', themeLabel: 'Deep Pine', swatch: '#34D399' },
 ];
 
