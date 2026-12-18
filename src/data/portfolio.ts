@@ -90,7 +90,7 @@ export const portfolioData = {
         { name: 'React & TypeScript', detail: 'Arsitektur komponen terstruktur & type-safe' },
         { name: 'Tailwind CSS', detail: 'Sistem desain konsisten & layout responsif' },
         { name: 'Three.js / R3F', detail: 'Elemen visual 3D interaktif berbasis WebGL' },
-        { name: 'HTML5 & CSS3', detail: 'Semantik aksesibel & animasi halus' },
+        { name: 'HTML5 & CSS', detail: 'Semantik aksesibel & animasi halus' },
       ]
     },
     {

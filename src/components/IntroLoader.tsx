@@ -11,7 +11,7 @@ import {
 import { portfolioData } from '@/data/portfolio';
 import { markIntroDone } from '@/lib/intro';
 
-const DURATION_MS = 1450;
+const DURATION_MS = 2500;
 
 export default function IntroLoader() {
   const [visible, setVisible] = useState(true);
