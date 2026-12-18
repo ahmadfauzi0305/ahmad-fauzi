@@ -129,6 +129,16 @@ export const portfolioData = {
         { name: 'Antigravity, Gemini, Claude', detail: 'AI Agent yang membantu dalam pengerjaan tugas'}
       ],
     },
+    {
+      id: 'editing',
+      category: 'Design Poster dan Edit Foto / Video',
+      description: 'Bikin desain poster, edit foto, dan editing video untuk kebutuhan acara atau media sosial.',
+      items: [
+        {name: 'Canva dan Figma', detail: 'Merancang design poster untuk acara atau media sosial'},
+        {name: 'CapCut', detail: 'Editing video untuk kebutuhan acara atau media sosial'},
+        {name: 'Adobe Lightroom', detail: 'Editing foto untuk kebutuhan acara atau media sosial'},
+      ],
+    },
   ] as SkillGroup[],
 
   // Proyek pilihan (contoh referensi, ganti dengan proyek asli)
@@ -147,7 +157,7 @@ export const portfolioData = {
         'Pengelolaan alur publikasi dan pengelompokan arsip journal secara terstruktur',
         'Kemudahan akses pencarian, pratinjau, dan unduh jurnal buat mahasiswa',
       ],
-      stack: ['Javascript', 'CSS', 'Tailwind CSS', 'PostgreSQL'],
+      stack: ['PHP', 'CSS', 'Javascript', 'HTML', 'MySQL'],
       demoUrl: 'https://jcitjournal.great-site.net/index.php/jcit',
     },
     {
@@ -164,7 +174,7 @@ export const portfolioData = {
         'Berisi rangkuman profil dan projek yang sudah dikerjakan',
         'Informasi singkat dari profil saya sendiri',
       ],
-      stack: ['Next.js', 'Three.js', 'React', 'Framer Motion'],
+      stack: ['Next.js', 'Three.js', 'React', 'TypeScript'],
       demoUrl: 'https://ahmad-fauzi-silk.vercel.app/',
       repoUrl: 'https://github.com/ahmadfauzi0305/ahmad-fauzi',
     },
