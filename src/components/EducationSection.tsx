@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData, TimelineItem } from '@/data/portfolio';
 import MaskText from './MaskText';
+import SectionFrame from './SectionFrame';
 
 function getInitials(name: string): string {
   return name
@@ -44,7 +45,7 @@ function InstitutionAvatar({ item }: { item: TimelineItem }) {
 
 export default function EducationSection() {
   return (
-    <section id="pendidikan" className="relative z-10 scroll-mt-16 border-t border-bone/10 py-16 sm:py-20">
+    <SectionFrame id="pendidikan" className="py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -101,6 +102,6 @@ export default function EducationSection() {
           </div>
         </div>
       </div>
-    </section>
+    </SectionFrame>
   );
 }

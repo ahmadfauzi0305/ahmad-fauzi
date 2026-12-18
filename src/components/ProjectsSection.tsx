@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Code2, X } from 'lucide-react';
 import { portfolioData, ProjectItem } from '@/data/portfolio';
 import MaskText from './MaskText';
+import SectionFrame from './SectionFrame';
 
 const categories = ['Semua', 'Web App', 'Akademik'] as const;
 
@@ -48,7 +49,8 @@ export default function ProjectsSection() {
   };
 
   return (
-    <section id="projek" className="relative z-10 scroll-mt-16 border-t border-bone/10 py-16 sm:py-28">
+    <>
+    <SectionFrame id="projek" className="py-16 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-xl">
@@ -77,7 +79,7 @@ export default function ProjectsSection() {
                   onClick={() => setActiveCategory(cat)}
                   className={`min-h-[44px] rounded px-4 py-2 text-xs font-medium transition-colors ${
                     active
-                      ? 'bg-signal font-semibold text-obsidian-950'
+                      ? 'bg-signal font-semibold text-accent-fg'
                       : 'border border-control-border bg-obsidian-900 text-sage hover:border-signal hover:text-bone active:bg-obsidian-800'
                   }`}
                 >
@@ -187,6 +189,7 @@ export default function ProjectsSection() {
           </div>
         )}
       </div>
+    </SectionFrame>
 
       <AnimatePresence>
         {selectedProject && (
@@ -263,7 +266,7 @@ export default function ProjectsSection() {
                     href={selectedProject.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-signal px-5 py-2.5 text-xs font-semibold text-obsidian-950 transition-colors hover:bg-signal-bright active:bg-signal"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-signal px-5 py-2.5 text-xs font-semibold text-accent-fg transition-colors hover:opacity-90 active:bg-signal"
                   >
                     Kunjungi Demo
                   </a>
@@ -284,6 +287,6 @@ export default function ProjectsSection() {
           </motion.div>
         )}
       </AnimatePresence>
-    </section>
+    </>
   );
 }

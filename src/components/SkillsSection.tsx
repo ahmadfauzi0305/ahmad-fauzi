@@ -3,10 +3,11 @@
 import { motion } from 'framer-motion';
 import { portfolioData } from '@/data/portfolio';
 import MaskText from './MaskText';
+import SectionFrame from './SectionFrame';
 
 export default function SkillsSection() {
   return (
-    <section id="keahlian" className="relative z-10 scroll-mt-16 border-t border-bone/10 py-16 sm:py-20">
+    <SectionFrame id="keahlian" className="py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-12 max-w-xl">
           <MaskText
@@ -57,6 +58,6 @@ export default function SkillsSection() {
           ))}
         </div>
       </div>
-    </section>
+    </SectionFrame>
   );
 }

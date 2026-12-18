@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { portfolioData, SocialLink } from '@/data/portfolio';
 import MaskText from './MaskText';
+import SectionFrame from './SectionFrame';
 
 function renderSocialIcon(type: SocialLink['type']) {
   switch (type) {
@@ -47,7 +48,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="kontak" className="relative z-10 scroll-mt-16 border-t border-bone/10 py-16 sm:py-24">
+    <SectionFrame id="kontak" className="py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -100,7 +101,7 @@ export default function ContactSection() {
 
                   <a
                     href={`mailto:${contact.email}`}
-                    className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded bg-signal px-4 py-2.5 text-sm font-semibold text-obsidian-950 transition-colors hover:bg-signal-bright active:bg-signal"
+                    className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded bg-signal px-4 py-2.5 text-sm font-semibold text-accent-fg transition-colors hover:opacity-90 active:bg-signal"
                   >
                     Kirim Email
                   </a>
@@ -125,7 +126,7 @@ export default function ContactSection() {
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded border border-signal bg-signal/15 px-4 py-2.5 text-sm font-semibold text-signal-bright transition-colors hover:bg-signal hover:text-obsidian-950 active:bg-signal-bright"
+                    className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded border border-signal bg-signal/15 px-4 py-2.5 text-sm font-semibold text-signal-bright transition-colors hover:bg-signal hover:text-accent-fg"
                   >
                     Buka WhatsApp
                   </a>
@@ -170,6 +171,6 @@ export default function ContactSection() {
           </div>
         </motion.div>
       </div>
-    </section>
+    </SectionFrame>
   );
 }

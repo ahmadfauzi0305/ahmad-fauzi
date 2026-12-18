@@ -2,14 +2,101 @@
 @tailwind components;
 @tailwind utilities;
 
+:root,
+[data-section-theme='beranda'] {
+  --c-bg: 8 10 9;
+  --c-surface: 15 21 18;
+  --c-surface-alt: 21 30 26;
+  --c-border-subtle: 30 43 37;
+  --c-control-border: 85 112 101;
+  --c-text: 241 245 243;
+  --c-muted: 143 163 154;
+  --c-accent: 16 185 129;
+  --c-accent-bright: 52 211 153;
+  --c-accent-fg: 5 7 6;
+}
+
+/* Crisp Editorial Paper White */
+[data-section-theme='tentang'] {
+  --c-bg: 247 247 244;
+  --c-surface: 255 255 255;
+  --c-surface-alt: 236 236 230;
+  --c-border-subtle: 214 216 210;
+  --c-control-border: 103 115 108;
+  --c-text: 17 22 20;
+  --c-muted: 74 87 80;
+  --c-accent: 6 95 70;
+  --c-accent-bright: 4 120 87;
+  --c-accent-fg: 255 255 255;
+}
+
+/* Deep Midnight Cobalt Slate */
+[data-section-theme='keahlian'] {
+  --c-bg: 11 18 32;
+  --c-surface: 17 27 46;
+  --c-surface-alt: 24 37 61;
+  --c-border-subtle: 34 50 79;
+  --c-control-border: 90 112 148;
+  --c-text: 241 245 249;
+  --c-muted: 148 163 184;
+  --c-accent: 56 189 248;
+  --c-accent-bright: 125 211 252;
+  --c-accent-fg: 8 16 29;
+}
+
+/* Pure Gallery White + Deep Teal */
+[data-section-theme='projek'] {
+  --c-bg: 255 255 255;
+  --c-surface: 244 246 245;
+  --c-surface-alt: 231 236 234;
+  --c-border-subtle: 213 221 217;
+  --c-control-border: 102 117 111;
+  --c-text: 15 23 21;
+  --c-muted: 71 85 80;
+  --c-accent: 15 118 110;
+  --c-accent-bright: 15 118 110;
+  --c-accent-fg: 255 255 255;
+}
+
+/* Warm Limestone Sand + Terracotta */
+[data-section-theme='pendidikan'] {
+  --c-bg: 237 232 223;
+  --c-surface: 247 244 238;
+  --c-surface-alt: 226 220 208;
+  --c-border-subtle: 207 199 184;
+  --c-control-border: 107 99 86;
+  --c-text: 28 25 21;
+  --c-muted: 82 75 65;
+  --c-accent: 154 52 18;
+  --c-accent-bright: 154 52 18;
+  --c-accent-fg: 255 255 255;
+}
+
+/* Deep Forest Pine Finale */
+[data-section-theme='kontak'] {
+  --c-bg: 7 23 18;
+  --c-surface: 13 35 27;
+  --c-surface-alt: 19 48 38;
+  --c-border-subtle: 28 64 51;
+  --c-control-border: 78 123 107;
+  --c-text: 236 253 245;
+  --c-muted: 149 184 169;
+  --c-accent: 16 185 129;
+  --c-accent-bright: 110 231 183;
+  --c-accent-fg: 4 16 12;
+}
+
 @layer base {
   html {
-    background-color: #080a09;
-    color: #f1f5f3;
+    background-color: rgb(var(--c-bg));
+    color: rgb(var(--c-text));
+    transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.5s ease;
   }
 
   body {
     overflow-x: hidden;
+    background-color: transparent;
   }
 
   a[href],
@@ -30,31 +117,30 @@
   }
 }
 
-/* Custom minimal scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050706;
+  background: rgb(var(--c-bg));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2f453b;
+  background: rgb(var(--c-control-border));
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
+  background: rgb(var(--c-accent));
 }
 
 /* High-contrast keyboard focus ring */
 :focus-visible {
-  outline: 2px solid #34d399;
+  outline: 2px solid rgb(var(--c-accent));
   outline-offset: 2px;
 }
 
-/* Sections receive programmatic focus after a page transition; they are not controls */
+/* Sections receive programmatic focus after navigation; they are not controls */
 section[tabindex='-1']:focus,
 section[tabindex='-1']:focus-visible {
   outline: none;
@@ -62,17 +148,19 @@ section[tabindex='-1']:focus-visible {
 
 /* Solid surface panel (blur reserved for navbar and modal backdrop) */
 .tech-panel {
-  background: rgba(13, 18, 16, 0.72);
-  border: 1px solid rgba(241, 245, 243, 0.08);
+  background-color: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-border-subtle));
+  transition: background-color 0.55s ease, border-color 0.35s ease;
 }
 
 .tech-panel-hover {
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .tech-panel-hover:hover {
-  border-color: rgba(241, 245, 243, 0.18);
-  background: rgba(18, 25, 22, 0.85);
+  border-color: rgb(var(--c-control-border));
+  background-color: rgb(var(--c-surface-alt));
 }
 
 @media (prefers-reduced-motion: reduce) {

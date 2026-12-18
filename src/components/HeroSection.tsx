@@ -106,7 +106,7 @@ export default function HeroSection() {
           <div className="mt-9 flex flex-wrap items-center gap-3.5">
             <a
               href="#projek"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-signal px-6 py-3 text-sm font-semibold text-obsidian-950 transition-colors hover:bg-signal-bright active:bg-signal"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-signal px-6 py-3 text-sm font-semibold text-accent-fg transition-colors hover:opacity-90 active:bg-signal"
             >
               Lihat Projek
             </a>

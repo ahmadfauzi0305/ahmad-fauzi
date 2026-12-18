@@ -19,7 +19,7 @@ export default function HomePage() {
         <PageTransition />
         <a
           href="#konten-utama"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded focus:bg-signal focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-obsidian-950"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded focus:bg-signal focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-accent-fg"
         >
           Lewati ke konten utama
         </a>

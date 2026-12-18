@@ -114,10 +114,10 @@ export default function IntroLoader() {
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           onClick={finishIntro}
-          className="fixed inset-0 z-[70] flex flex-col justify-between border-b border-bone/10 bg-[#080A09] px-5 py-6 select-none sm:px-8 sm:py-8"
+          className="fixed inset-0 z-[70] flex flex-col justify-between border-b border-white/10 bg-[#080A09] px-5 py-6 text-[#F1F5F3] select-none sm:px-8 sm:py-8"
         >
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
-            <span className="font-display text-sm font-semibold tracking-wide text-bone">
+            <span className="font-display text-sm font-semibold tracking-wide text-[#F1F5F3]">
               {profile.shortTag}
             </span>
 
@@ -127,7 +127,7 @@ export default function IntroLoader() {
                 e.stopPropagation();
                 finishIntro();
               }}
-              className="inline-flex min-h-[44px] items-center rounded-lg border border-control-border bg-obsidian-900 px-4 py-2 text-xs font-medium text-sage transition-colors hover:border-signal hover:text-bone active:bg-obsidian-800"
+              className="inline-flex min-h-[44px] items-center rounded-lg border border-[#557065] bg-[#0F1512] px-4 py-2 text-xs font-medium text-[#8FA39A] transition-colors hover:border-[#10B981] hover:text-[#F1F5F3] active:bg-[#151E1A]"
             >
               Lewati
             </button>
@@ -140,13 +140,13 @@ export default function IntroLoader() {
               }
               className="max-w-lg will-change-transform"
             >
-              <p className="text-xs font-medium text-sage sm:text-sm">
+              <p className="text-xs font-medium text-[#8FA39A] sm:text-sm">
                 {profile.department}, {profile.institution}
               </p>
-              <p className="mt-2 font-display text-3xl font-semibold tracking-tight text-bone sm:text-5xl">
+              <p className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#F1F5F3] sm:text-5xl">
                 {profile.name}
               </p>
-              <p className="mt-2 text-xs text-sage">
+              <p className="mt-2 text-xs text-[#8FA39A]">
                 Gerakkan kursor atau klik di mana saja untuk langsung masuk
               </p>
             </motion.div>
@@ -154,21 +154,21 @@ export default function IntroLoader() {
 
           <div className="mx-auto w-full max-w-6xl">
             <div className="flex items-end justify-between gap-4 pb-4">
-              <span className="font-mono text-xs text-sage">
+              <span className="font-mono text-xs text-[#8FA39A]">
                 Menyiapkan tampilan
               </span>
-              <span className="font-display text-6xl leading-none font-semibold tracking-tight tabular-nums text-bone sm:text-8xl">
+              <span className="font-display text-6xl leading-none font-semibold tracking-tight tabular-nums text-[#F1F5F3] sm:text-8xl">
                 {formatted}
-                <span className="ml-1 text-2xl text-signal-bright sm:text-3xl">
+                <span className="ml-1 text-2xl text-[#34D399] sm:text-3xl">
                   %
                 </span>
               </span>
             </div>
 
-            <div className="h-[2px] w-full overflow-hidden bg-bone/10">
+            <div className="h-[2px] w-full overflow-hidden bg-white/10">
               <div
                 style={{ transform: `scaleX(${progress / 100})` }}
-                className="h-full w-full origin-left bg-signal transition-transform duration-75 ease-out will-change-transform"
+                className="h-full w-full origin-left bg-[#10B981] transition-transform duration-75 ease-out will-change-transform"
               />
             </div>
           </div>

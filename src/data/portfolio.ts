@@ -110,7 +110,7 @@ export const portfolioData = {
       description: 'Dasar ilmu informatika yang dipelajari dan diterapkan selama studi di Teknik Informatika.',
       items: [
         { name: 'Struktur Data & Algoritma', detail: 'Kompleksitas waktu, pencarian & pengurutan' },
-        { name: 'Pemrograman Berorientasi Objek', detail: 'Enkapsulasi, modularitas & desain kelas' },
+        { name: 'Pemrograman Berorientasi Objek', detail: 'Enkapsulasi, modularitas & desain class' },
         { name: 'Rekayasa Perangkat Lunak', detail: 'Analisis kebutuhan, UML & siklus pengembangan' },
         { name: 'Javascript, Python, Java', detail: 'Pemecahan masalah algoritmik & tugas akademik' },
         { name: 'Interaksi Manusia dan Komputer', detail: 'Prinsip desain, prototipe & pengalaman pengguna'},
