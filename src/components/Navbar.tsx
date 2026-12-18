@@ -17,7 +17,6 @@ const navLinks = [
   { id: 'keahlian', href: '#keahlian', label: 'Keahlian' },
   { id: 'projek', href: '#projek', label: 'Projek' },
   { id: 'pendidikan', href: '#pendidikan', label: 'Pendidikan' },
-  { id: 'kontak', href: '#kontak', label: 'Kontak' },
 ];
 
 export default function Navbar() {
@@ -133,7 +132,10 @@ export default function Navbar() {
 
             <a
               href="#kontak"
-              className="ml-2 inline-flex min-h-[38px] items-center rounded-xl bg-signal px-4 py-1.5 text-xs font-semibold text-accent-fg transition-colors hover:opacity-90 active:scale-[0.98]"
+              aria-current={activeId === 'kontak' ? 'true' : undefined}
+              className={`ml-2 inline-flex min-h-[38px] items-center rounded-xl bg-signal px-4 py-1.5 text-xs font-semibold text-accent-fg transition-all hover:opacity-90 active:scale-[0.98] ${
+                activeId === 'kontak' ? 'ring-2 ring-bone/40 ring-offset-2 ring-offset-obsidian-900' : ''
+              }`}
             >
               Hubungi
             </a>
@@ -200,6 +202,14 @@ export default function Navbar() {
                     </a>
                   );
                 })}
+                <a
+                  href="#kontak"
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={activeId === 'kontak' ? 'true' : undefined}
+                  className="mt-2 flex min-h-[44px] items-center justify-center rounded-xl bg-signal px-3 text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90"
+                >
+                  Hubungi
+                </a>
               </nav>
             </motion.div>
           )}

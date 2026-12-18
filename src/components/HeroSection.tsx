@@ -29,14 +29,12 @@ export default function HeroSection() {
   const bgParallaxY = useTransform(scrollYProgress, [0, 1], [0, 180]);
   const bgOpacity = useTransform(scrollYProgress, [0, 0.95], [1, 0.25]);
   const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, -24]);
-  const watermarkParallaxY = useTransform(scrollYProgress, [0, 1], [0, 96]);
 
   // Kedalaman pointer halus khusus potret
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const portraitX = useSpring(pointerX, { stiffness: 120, damping: 22 });
   const portraitY = useSpring(pointerY, { stiffness: 120, damping: 22 });
-  const watermarkX = useTransform(portraitX, (v) => v * -1.4);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (prefersReducedMotion) return;
@@ -148,19 +146,6 @@ export default function HeroSection() {
 
         {/* Potret editorial tanpa kotak kartu dengan kedalaman parallax */}
         <div className="relative mx-auto flex w-full max-w-[360px] items-end justify-center sm:max-w-[420px] lg:col-span-5 lg:max-w-none">
-          {/* Tipografi watermark tipis di belakang bahu untuk memberi dimensi */}
-          <motion.span
-            aria-hidden="true"
-            style={
-              prefersReducedMotion
-                ? undefined
-                : { x: watermarkX, y: watermarkParallaxY }
-            }
-            className="pointer-events-none absolute top-8 left-1/2 -z-10 -translate-x-1/2 font-display text-[88px] leading-none font-semibold tracking-tighter text-bone/[0.045] select-none sm:text-[116px] lg:top-6 lg:text-[128px]"
-          >
-            FAUZI
-          </motion.span>
-
           {/* Rim-light studio netral di belakang siluet agar baju gelap tetap terpisah jelas dari #1B1B1D */}
           <div
             aria-hidden="true"
@@ -180,7 +165,7 @@ export default function HeroSection() {
           >
             <motion.div
               style={prefersReducedMotion ? undefined : { y: portraitY }}
-              className="relative mx-auto w-[86%] sm:w-[88%] lg:w-[94%]"
+              className="relative mx-auto w-[86%] overflow-hidden sm:w-[88%] lg:w-[94%]"
             >
               <img
                 src="/images/hero-portrait.png"
@@ -189,15 +174,9 @@ export default function HeroSection() {
                 height={1184}
                 fetchPriority="high"
                 decoding="async"
-                className="block h-auto w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.45)]"
+                className="block h-auto w-full translate-y-[4%] object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,black_70%,transparent_96%)] [-webkit-mask-image:linear-gradient(to_bottom,black_70%,transparent_96%)]"
               />
             </motion.div>
-
-            {/* Gradasi halus di dasar potret agar menyatu mulus ke lantai section */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-obsidian-950 via-obsidian-950/60 to-transparent"
-            />
           </motion.div>
         </div>
       </div>
