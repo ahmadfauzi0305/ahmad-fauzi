@@ -1,0 +1,64 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import { portfolioData } from '@/data/portfolio';
+
+export default function AboutSection() {
+  const { about } = portfolioData;
+
+  return (
+    <section id="tentang" className="relative z-10 border-t border-signal/15 py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7"
+          >
+            <h2 className="font-display text-2xl font-semibold leading-snug text-bone sm:text-4xl">
+              {about.heading}
+            </h2>
+            <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-sage">
+              {about.paragraphs.map((text, idx) => (
+                <p key={idx}>{text}</p>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Open definition list without a redundant card wrapper */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="lg:col-span-5 lg:pt-8"
+          >
+            <div className="border-t border-signal/30 pt-4">
+              <div className="mb-3 flex items-center justify-between font-mono text-xs text-sage">
+                <span className="text-signal-bright">Ringkasan Profil</span>
+                <span>Bandarlampung</span>
+              </div>
+              <dl className="divide-y divide-signal/15">
+                {about.specs.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-baseline sm:gap-4"
+                  >
+                    <dt className="text-xs font-medium text-sage">
+                      {spec.label}
+                    </dt>
+                    <dd className="text-sm font-medium text-bone sm:text-right">
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
