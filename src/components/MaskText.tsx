@@ -35,7 +35,7 @@ export default function MaskText({
       ? {
           initial: 'hidden' as const,
           whileInView: 'visible' as const,
-          viewport: { once: true, amount: 0.6 },
+          viewport: { once: false, amount: 0.35 },
         }
       : {
           initial: 'hidden' as const,

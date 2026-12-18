@@ -114,7 +114,7 @@ export default function ProjectsSection() {
                   layout
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: false, amount: 0.15 }}
                   transition={{ duration: 0.35, delay: idx * 0.05 }}
                   className={`tech-panel tech-panel-hover group flex flex-col justify-between rounded-xl p-6 sm:p-7 ${
                     isLead ? 'md:col-span-2 md:flex-row md:items-end md:gap-10' : ''

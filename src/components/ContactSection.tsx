@@ -53,7 +53,7 @@ export default function ContactSection() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.4 }}
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">

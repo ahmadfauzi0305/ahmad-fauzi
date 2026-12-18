@@ -62,7 +62,7 @@ export default function EducationSection() {
                   key={item.id}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: false, amount: 0.2 }}
                   transition={{ duration: 0.35, delay: idx * 0.06 }}
                   className="grid grid-cols-1 gap-4 py-7 sm:grid-cols-12 sm:gap-6"
                 >

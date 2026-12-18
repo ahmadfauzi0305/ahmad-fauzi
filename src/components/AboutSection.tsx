@@ -15,7 +15,7 @@ export default function AboutSection() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.45 }}
             className="lg:col-span-7"
           >
@@ -34,7 +34,7 @@ export default function AboutSection() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.45, delay: 0.08 }}
             className="lg:col-span-5 lg:pt-8"
           >

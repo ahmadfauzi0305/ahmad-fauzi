@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import {
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -18,6 +19,8 @@ export default function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const introDone = useIntroDone();
+  const heroInView = useInView(heroRef, { amount: 0.25 });
+  const showHero = introDone && heroInView;
   const { profile } = portfolioData;
 
   const { scrollYProgress } = useScroll({
@@ -75,8 +78,8 @@ export default function HeroSection() {
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-end gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
-          animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-          transition={{ duration: 0.45, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          animate={showHero ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="pb-6 sm:pb-16 lg:col-span-7 lg:self-center lg:pb-12"
         >
           <p className="mb-3 text-sm font-medium text-sage">
@@ -86,8 +89,8 @@ export default function HeroSection() {
           <MaskText
             as="h1"
             text={profile.name}
-            play={introDone}
-            delay={0.3}
+            play={showHero}
+            delay={0.18}
             className="font-display text-4xl font-semibold tracking-tight text-bone sm:text-6xl lg:text-[68px] lg:leading-[1.04]"
           />
 
@@ -154,8 +157,8 @@ export default function HeroSection() {
 
           <motion.div
             initial={{ opacity: 0, y: 28 }}
-            animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            animate={showHero ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+            transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             style={
               prefersReducedMotion
                 ? undefined
