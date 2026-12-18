@@ -10,6 +10,7 @@ import {
 } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
+import { useIntroDone } from '@/lib/intro';
 import { SECTION_CHANGE_EVENT } from '@/lib/sectionThemes';
 
 const navLinks = [
@@ -25,6 +26,7 @@ export default function Navbar() {
   const [activeId, setActiveId] = useState<string>('beranda');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const introDone = useIntroDone();
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -62,7 +64,12 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+    <motion.header
+      initial={{ y: '-120%', opacity: 0 }}
+      animate={introDone ? { y: '0%', opacity: 1 } : { y: '-120%', opacity: 0 }}
+      transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
+    >
       <div
         className={`relative mx-auto max-w-5xl overflow-hidden rounded-2xl transition-colors duration-500 ${
           scrolled || mobileOpen
@@ -215,6 +222,6 @@ export default function Navbar() {
           )}
         </AnimatePresence>
       </div>
-    </header>
+    </motion.header>
   );
 }

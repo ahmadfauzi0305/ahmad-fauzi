@@ -15,6 +15,33 @@ import { portfolioData } from '@/data/portfolio';
 import { useIntroDone } from '@/lib/intro';
 import MaskText from './MaskText';
 
+const MASK_EASE = [0.22, 1, 0.36, 1] as const;
+
+function MaskBlock({
+  show,
+  delay = 0.22,
+  className = '',
+  children,
+}: {
+  show: boolean;
+  delay?: number;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={`overflow-hidden ${className}`}>
+      <motion.div
+        initial={{ y: '105%', opacity: 0 }}
+        animate={show ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
+        transition={{ duration: 0.72, delay, ease: MASK_EASE }}
+        className="will-change-transform"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
 export default function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -76,79 +103,84 @@ export default function HeroSection() {
       </motion.div>
 
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-end gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={showHero ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-          transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="pb-6 sm:pb-16 lg:col-span-7 lg:self-center lg:pb-12"
-        >
-          <p className="mb-3 text-sm font-medium text-sage">
-            {profile.department}, {profile.institution}
-          </p>
+        <div className="pb-6 sm:pb-16 lg:col-span-7 lg:self-center lg:pb-12">
+          <MaskBlock show={showHero} delay={0.2} className="mb-3">
+            <p className="text-sm font-medium text-sage">
+              {profile.department}, {profile.institution}
+            </p>
+          </MaskBlock>
 
           <MaskText
             as="h1"
             text={profile.name}
             play={showHero}
-            delay={0.18}
+            delay={0.22}
             className="font-display text-4xl font-semibold tracking-tight text-bone sm:text-6xl lg:text-[68px] lg:leading-[1.04]"
           />
 
-          <p className="mt-4 font-display text-lg font-medium text-signal-bright sm:text-xl">
-            {profile.role}
-          </p>
+          <MaskBlock show={showHero} delay={0.25} className="mt-4">
+            <p className="font-display text-lg font-medium text-signal-bright sm:text-xl">
+              {profile.role}
+            </p>
+          </MaskBlock>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-sage sm:text-[17px]">
-            {profile.heroIntro}
-          </p>
+          <MaskBlock show={showHero} delay={0.28} className="mt-5 max-w-xl">
+            <p className="text-base leading-relaxed text-sage sm:text-[17px]">
+              {profile.heroIntro}
+            </p>
+          </MaskBlock>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-sage">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-sage" aria-hidden="true" />
-              {profile.location}
-            </span>
-            <span aria-hidden="true" className="text-control-border">
-              ·
-            </span>
-            <span className="font-mono text-xs tabular-nums">
-              {profile.coordinates}
-            </span>
-            <span aria-hidden="true" className="text-control-border">
-              ·
-            </span>
-            <span className="text-bone/90">{profile.availability}</span>
-          </div>
+          <MaskBlock show={showHero} delay={0.31} className="mt-6">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-sage">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-4 w-4 text-sage" aria-hidden="true" />
+                {profile.location}
+              </span>
+              <span aria-hidden="true" className="text-control-border">
+                ·
+              </span>
+              <span className="font-mono text-xs tabular-nums">
+                {profile.coordinates}
+              </span>
+              <span aria-hidden="true" className="text-control-border">
+                ·
+              </span>
+              <span className="text-bone/90">{profile.availability}</span>
+            </div>
+          </MaskBlock>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
-            <a
-              href="#projek"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-signal px-6 py-3 text-sm font-semibold text-accent-fg transition-colors hover:opacity-90 active:scale-[0.98]"
-            >
-              Lihat Projek
-            </a>
-
-            <a
-              href="#kontak"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-control-border bg-obsidian-900 px-6 py-3 text-sm font-medium text-bone transition-colors hover:border-signal hover:text-signal-bright active:bg-obsidian-800"
-            >
-              Hubungi Saya
-            </a>
-
-            {profile.cvUrl && (
+          <MaskBlock show={showHero} delay={0.34} className="mt-9 py-1">
+            <div className="flex flex-wrap items-center gap-3.5">
               <a
-                href={profile.cvUrl}
-                download
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-control-border bg-obsidian-900 px-5 py-3 text-sm font-medium text-sage transition-colors hover:border-signal hover:text-bone active:bg-obsidian-800"
+                href="#projek"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-signal px-6 py-3 text-sm font-semibold text-accent-fg transition-colors hover:opacity-90 active:scale-[0.98]"
               >
-                <Download className="h-4 w-4 text-sage" aria-hidden="true" />
-                Unduh CV
+                Lihat Projek
               </a>
-            )}
-          </div>
-        </motion.div>
+
+              <a
+                href="#kontak"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-control-border bg-obsidian-900 px-6 py-3 text-sm font-medium text-bone transition-colors hover:border-signal hover:text-signal-bright active:bg-obsidian-800"
+              >
+                Hubungi Saya
+              </a>
+
+              {profile.cvUrl && (
+                <a
+                  href={profile.cvUrl}
+                  download
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-control-border bg-obsidian-900 px-5 py-3 text-sm font-medium text-sage transition-colors hover:border-signal hover:text-bone active:bg-obsidian-800"
+                >
+                  <Download className="h-4 w-4 text-sage" aria-hidden="true" />
+                  Unduh CV
+                </a>
+              )}
+            </div>
+          </MaskBlock>
+        </div>
 
         {/* Potret editorial tanpa kotak kartu dengan kedalaman parallax */}
-        <div className="relative mx-auto flex w-full max-w-[360px] items-end justify-center sm:max-w-[420px] lg:col-span-5 lg:max-w-none">
+        <div className="relative mx-auto flex w-full max-w-[360px] items-end justify-center overflow-hidden sm:max-w-[420px] lg:col-span-5 lg:max-w-none">
           {/* Rim-light studio netral di belakang siluet agar baju gelap tetap terpisah jelas dari #1B1B1D */}
           <div
             aria-hidden="true"
@@ -156,9 +188,6 @@ export default function HeroSection() {
           />
 
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={showHero ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-            transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             style={
               prefersReducedMotion
                 ? undefined
@@ -167,18 +196,27 @@ export default function HeroSection() {
             className="relative w-full will-change-transform"
           >
             <motion.div
-              style={prefersReducedMotion ? undefined : { y: portraitY }}
-              className="relative mx-auto w-[86%] overflow-hidden sm:w-[88%] lg:w-[94%]"
+              initial={{ opacity: 0, y: '28%' }}
+              animate={
+                showHero ? { opacity: 1, y: '0%' } : { opacity: 0, y: '28%' }
+              }
+              transition={{ duration: 0.78, delay: 0.22, ease: MASK_EASE }}
+              className="will-change-transform"
             >
-              <img
-                src="/images/hero-portrait.png"
-                alt={`Potret ${profile.name}`}
-                width={856}
-                height={1184}
-                fetchPriority="high"
-                decoding="async"
-                className="block h-auto w-full translate-y-[4%] object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,black_70%,transparent_96%)] [-webkit-mask-image:linear-gradient(to_bottom,black_70%,transparent_96%)]"
-              />
+              <motion.div
+                style={prefersReducedMotion ? undefined : { y: portraitY }}
+                className="relative mx-auto w-[86%] overflow-hidden sm:w-[88%] lg:w-[94%]"
+              >
+                <img
+                  src="/images/hero-portrait.png"
+                  alt={`Potret ${profile.name}`}
+                  width={856}
+                  height={1184}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="block h-auto w-full translate-y-[4%] object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,black_70%,transparent_96%)] [-webkit-mask-image:linear-gradient(to_bottom,black_70%,transparent_96%)]"
+                />
+              </motion.div>
             </motion.div>
           </motion.div>
         </div>
