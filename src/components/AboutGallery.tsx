@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ChevronLeft,
@@ -127,6 +128,11 @@ export default function AboutGallery() {
   const [openFolder, setOpenFolder] = useState<FolderKey | null>(null);
   const [paused, setPaused] = useState(false);
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const folders: FolderConfig[] = [
     {
@@ -170,6 +176,15 @@ export default function AboutGallery() {
   useEffect(() => {
     setPaused(false);
   }, [openFolder]);
+
+  useEffect(() => {
+    if (!lightboxItem) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [lightboxItem]);
 
   const handleToggle = (key: FolderKey) => {
     setOpenFolder((prev) => (prev === key ? null : key));
@@ -386,78 +401,82 @@ export default function AboutGallery() {
         )}
       </AnimatePresence>
 
-      {/* Fullscreen lightbox when clicking a photo */}
-      <AnimatePresence>
-        {lightboxItem && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxItem(null)}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4"
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={lightboxItem.title}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl rounded-2xl border border-white/15 bg-[#111312] p-4 sm:p-5"
-            >
-              <button
-                type="button"
+      {/* Fullscreen lightbox portaled to body so SectionFrame transform never offsets fixed positioning */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxItem && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={() => setLightboxItem(null)}
-                aria-label="Tutup pratinjau foto"
-                className="absolute top-3 right-3 z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/25 bg-[#111312]/90 text-white transition-colors hover:border-white"
+                className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={lightboxItem.title}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-3xl rounded-2xl border border-white/15 bg-[#111312] p-4 sm:p-5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLightboxItem(null)}
+                    aria-label="Tutup pratinjau foto"
+                    className="absolute top-3 right-3 z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/25 bg-[#111312]/90 text-white transition-colors hover:border-white"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
 
-              <img
-                src={lightboxItem.imageUrl}
-                alt={lightboxItem.title}
-                className="max-h-[70dvh] w-full rounded-xl object-contain"
-              />
+                  <img
+                    src={lightboxItem.imageUrl}
+                    alt={lightboxItem.title}
+                    className="max-h-[70dvh] w-full rounded-xl object-contain"
+                  />
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
-                <div>
-                  <p className="font-display text-base font-semibold text-white">
-                    {lightboxItem.title}
-                  </p>
-                  <p className="text-xs text-white/70">
-                    {lightboxItem.subtitle} · {lightboxItem.year}
-                  </p>
-                </div>
-
-                {activeConfig &&
-                  activeConfig.items.filter((i) => Boolean(i.imageUrl)).length >
-                    1 && (
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => shiftLightbox(-1)}
-                        aria-label="Foto sebelumnya"
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/25 text-white transition-colors hover:border-white"
-                      >
-                        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => shiftLightbox(1)}
-                        aria-label="Foto berikutnya"
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/25 text-white transition-colors hover:border-white"
-                      >
-                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                      </button>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+                    <div>
+                      <p className="font-display text-base font-semibold text-white">
+                        {lightboxItem.title}
+                      </p>
+                      <p className="text-xs text-white/70">
+                        {lightboxItem.subtitle} · {lightboxItem.year}
+                      </p>
                     </div>
-                  )}
-              </div>
-            </motion.div>
-          </motion.div>
+
+                    {activeConfig &&
+                      activeConfig.items.filter((i) => Boolean(i.imageUrl)).length >
+                        1 && (
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => shiftLightbox(-1)}
+                            aria-label="Foto sebelumnya"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/25 text-white transition-colors hover:border-white"
+                          >
+                            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => shiftLightbox(1)}
+                            aria-label="Foto berikutnya"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/25 text-white transition-colors hover:border-white"
+                          >
+                            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                        </div>
+                      )}
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   );
 }
