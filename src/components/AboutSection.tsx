@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { portfolioData } from '@/data/portfolio';
+import AboutGallery from './AboutGallery';
 import MaskText from './MaskText';
 import SectionFrame from './SectionFrame';
 
@@ -61,6 +62,8 @@ export default function AboutSection() {
             </div>
           </motion.div>
         </div>
+
+        <AboutGallery />
       </div>
     </SectionFrame>
   );

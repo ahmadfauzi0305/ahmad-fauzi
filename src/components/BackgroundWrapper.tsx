@@ -9,10 +9,18 @@ import {
 
 export default function BackgroundWrapper() {
   const [activeId, setActiveId] = useState<string>('beranda');
+  const activeIdRef = useRef<string>('beranda');
   const glideLockUntilRef = useRef<number>(0);
 
   useEffect(() => {
     let ticking = false;
+
+    const updateActive = (nextId: string) => {
+      if (activeIdRef.current === nextId) return;
+      activeIdRef.current = nextId;
+      setActiveId(nextId);
+      applySectionTheme(nextId);
+    };
 
     const detectActiveSection = () => {
       if (performance.now() < glideLockUntilRef.current) {
@@ -32,12 +40,7 @@ export default function BackgroundWrapper() {
         }
       }
 
-      setActiveId((prev) => {
-        if (prev !== matched) {
-          applySectionTheme(matched);
-        }
-        return matched;
-      });
+      updateActive(matched);
       ticking = false;
     };
 
@@ -53,8 +56,7 @@ export default function BackgroundWrapper() {
       if (!custom.detail?.id) return;
       glideLockUntilRef.current =
         performance.now() + (custom.detail.durationMs ?? 720);
-      setActiveId(custom.detail.id);
-      applySectionTheme(custom.detail.id);
+      updateActive(custom.detail.id);
     };
 
     applySectionTheme(SECTIONS[0].id);
